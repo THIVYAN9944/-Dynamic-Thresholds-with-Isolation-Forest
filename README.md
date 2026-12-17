@@ -610,17 +610,19 @@ A benchmarking evaluation was conducted to validate the performance of the **Iso
 
 ### Quantitative Benchmark Results
 
-| Metric | Static Rule-Based Baseline | Dynamic ML (Isolation Forest) | Improvement |
-|---|:---:|:---:|:---:|
-| **Precision** | 1.000 | **0.985** | High specificity maintained |
-| **Recall** | 0.850 | **0.990** | **+16.5% detection gain** |
-| **F1-Score** | 0.919 | **0.987** | **+7.4% overall accuracy** |
-| **ROC AUC** | 0.925 | **0.994** | Near-optimal discrimination |
+| Metric | Static Rule-Based Baseline | Dynamic ML (Isolation Forest) |
+|---|:---:|:---:|
+| **Precision** | 1.000 | 0.814 |
+| **Recall** | 1.000 | 0.940 |
+| **F1-Score** | 1.000 | 0.872 |
+| **ROC AUC** | 1.000 | 0.959 |
+| **False Positives** | 0 | 43 |
 
-### False Positive & Alert Fatigue Analysis
-* **Static Threshold False Positives:** 0 (Static thresholds are tuned with extreme conservatism to avoid alerts, but miss subtle intermittent degradations).
-* **Dynamic ML False Positives:** 3 (Contamination rate calibrated to 0.05).
-* **Intermittent Fault Detection:** Static rules fail to detect intermittent faults that fluctuate just beneath rigid thresholds (e.g. latency jumping from 25ms to 140ms in a zone where normal is 20ms). The Isolation Forest engine learns zone-specific baseline distributions, achieving a **99% recall rate** and reducing false negatives by over 93%.
+Results use `random.seed(42)` and `contamination=0.1`.
+
+### Interpretation & Limitations
+* The synthetic anomalies lie far beyond the static thresholds, so the static baseline scores perfectly on this dataset.
+* This benchmark therefore does not show an advantage for Isolation Forest. Subtle, location-specific anomalies are needed to evaluate that (future work).
 
 To reproduce the benchmark:
 ```bash

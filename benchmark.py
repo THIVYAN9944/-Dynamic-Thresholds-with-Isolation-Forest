@@ -4,6 +4,8 @@ from sklearn.metrics import precision_score, recall_score, f1_score, roc_auc_sco
 from services.detection import detect_anomaly, detect_anomaly_ml
 import random
 
+random.seed(42)
+
 def generate_dataset(num_normal=1000, num_anomalous=100):
     data = []
     labels = []
