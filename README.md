@@ -1,6 +1,6 @@
 # CampusPulse: End-to-End Network Experience Recorder & Intermittent Degradation Localisation System
 
-[![Run Tests](https://github.com/THIVYAN9944/-Dynamic-Thresholds-with-Isolation-Forest/actions/workflows/pytest.yml/badge.svg)](https://github.com/THIVYAN9944/-Dynamic-Thresholds-with-Isolation-Forest/actions/workflows/pytest.yml)
+[![Run Tests](https://github.com/THIVYAN9944/campuspulse-network-monitor/actions/workflows/pytest.yml/badge.svg)](https://github.com/THIVYAN9944/campuspulse-network-monitor/actions/workflows/pytest.yml)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.100%2B-009688?logo=fastapi)](https://fastapi.tiangolo.com)
 [![Streamlit](https://img.shields.io/badge/Streamlit-1.25%2B-FF4B4B?logo=streamlit)](https://streamlit.io)
 [![scikit-learn](https://img.shields.io/badge/scikit--learn-Isolation%20Forest-F7931E?logo=scikitlearn)](https://scikit-learn.org)
